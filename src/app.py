@@ -14,16 +14,16 @@ from PIL import Image
 
 from diagonal_blend import blend_to_bytes, validate_blend_params
 
-STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+UI_DIR = Path(__file__).resolve().parent.parent / "ui"
 
 app = FastAPI(title="DiagonalBlend")
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+app.mount("/ui", StaticFiles(directory=UI_DIR), name="ui")
 
 
 @app.get("/")
 def index() -> FileResponse:
     """Serve the web UI."""
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(UI_DIR / "index.html")
 
 
 @app.post("/api/blend")

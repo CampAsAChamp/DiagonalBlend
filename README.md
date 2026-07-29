@@ -160,7 +160,7 @@ DiagonalBlend/
 ├── src/
 │   ├── diagonal_blend.py   # core blend logic and CLI
 │   └── app.py              # FastAPI server
-├── static/             # web UI (HTML, CSS, JS)
+├── ui/                 # web UI (HTML, CSS, JS)
 ├── tests/              # pytest suite
 ├── install.sh          # pipx install script (puts diag_blend on PATH)
 ├── pyproject.toml
