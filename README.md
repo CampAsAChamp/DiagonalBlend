@@ -4,6 +4,18 @@ Blend two images along an angled line with a soft gradient transition. Originall
 
 The tool builds a grayscale mask along a line through the image center, then composites the two images with Pillow.
 
+## Example
+
+Two screenshots of the same dashboard — light mode and dark mode — blended at a 45° angle:
+
+| Image 1 (light)                                     | Image 2 (dark)                                    |
+| --------------------------------------------------- | ------------------------------------------------- |
+| ![Light mode dashboard](docs/images/light-mode.png) | ![Dark mode dashboard](docs/images/dark-mode.png) |
+
+**Blended result** (`--angle 45 --blend-width 80`):
+
+![Blended light and dark mode](docs/images/blended.png)
+
 ## Features
 
 - **Web UI** — drag-and-drop upload, live preview, PNG download
