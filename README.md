@@ -16,14 +16,34 @@ The tool builds a grayscale mask along a line through the image center, then com
 ## Requirements
 
 - Python 3.10+
-- Dependencies listed in `requirements.txt`
+- [pipx](https://pipx.pypa.io/) (for CLI install — `./install.sh` will guide you if it is missing)
 
 ## Installation
+
+Recommended — installs `diag_blend` on your PATH (no venv activation needed):
 
 ```bash
 git clone https://github.com/CampAsAChamp/DiagonalBlend.git
 cd DiagonalBlend
-pip install -r requirements.txt
+./install.sh
+diag_blend image1.png image2.png -o blended.png
+```
+
+If `./install.sh` reports pipx is missing, install it once then re-run:
+
+```bash
+brew install pipx && pipx ensurepath   # macOS
+# restart your shell, then ./install.sh again
+```
+
+### Development install
+
+For running tests and the web UI locally:
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e ".[dev]"
+pytest
 ```
 
 ## Web UI
@@ -44,8 +64,8 @@ Open [http://127.0.0.1:8000](http://127.0.0.1:8000).
 ## CLI
 
 ```bash
-python src/diagonal_blend.py image1.png image2.png -o blended.png --angle 45 --blend-width 150
-python src/diagonal_blend.py image1.png image2.png -o out.jpg --direction tl-br
+diag_blend image1.png image2.png -o blended.png --angle 45 --blend-width 150
+diag_blend image1.png image2.png -o out.jpg --direction tl-br
 ```
 
 ### Flags
@@ -70,7 +90,7 @@ result = blend_images(img1, img2, blend_width=150, angle_degrees=45, flip=False)
 result.save("blended.png")
 ```
 
-Run from the project root with `PYTHONPATH=src python your_script.py`, or use the CLI directly.
+After `pip install -e .` or `./install.sh`, import directly: `from diagonal_blend import blend_images`.
 
 ## API
 
@@ -119,7 +139,7 @@ Use **Terminal → Run Task** or the Command Palette (`Tasks: Run Task`):
 
 | Task                     | What it does                                 |
 | ------------------------ | -------------------------------------------- |
-| **Install dependencies** | `pip install -r requirements.txt`            |
+| **Install dependencies** | `pip install -e ".[dev]"`                      |
 | **Dev: Start Web UI**    | uvicorn with reload at http://127.0.0.1:8000 |
 | **Test: pytest**         | run the test suite (default test task)       |
 
@@ -130,7 +150,7 @@ Use **Run and Debug** (`F5`) for launch configs:
 | **Web UI**               | debug the FastAPI server (breakpoints in `src/app.py`)                    |
 | **Tests: all**           | debug all pytest tests                                                    |
 | **Tests: current file**  | debug tests in the open file                                              |
-| **CLI: diagonal_blend**  | debug the CLI (edit `args` in `.vscode/launch.json` for your image paths) |
+| **CLI: diag_blend**      | debug the CLI (edit `args` in `.vscode/launch.json` for your image paths) |
 | **Python: current file** | run/debug the open Python file with `src` on `PYTHONPATH`                 |
 
 ## Project layout
@@ -142,7 +162,9 @@ DiagonalBlend/
 │   └── app.py              # FastAPI server
 ├── static/             # web UI (HTML, CSS, JS)
 ├── tests/              # pytest suite
+├── install.sh          # pipx install script (puts diag_blend on PATH)
+├── pyproject.toml
 ├── pytest.ini
-├── requirements.txt
+├── requirements.txt    # convenience alias for pip install -e ".[dev]"
 └── .vscode/            # tasks, launch configs, workspace settings
 ```

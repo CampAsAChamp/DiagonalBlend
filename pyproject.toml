@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diagonal-blend"
+version = "0.1.0"
+description = "Blend two images along an angled line with a soft gradient transition"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "Pillow>=10.0",
+    "fastapi>=0.100",
+    "uvicorn[standard]>=0.23",
+    "python-multipart",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+diag_blend = "diagonal_blend:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["diagonal_blend", "app"]
